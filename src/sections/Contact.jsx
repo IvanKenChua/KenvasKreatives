@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Copy, Facebook, Mail } from "lucide-react";
+import { ArrowUpRight, AtSign, Copy, Facebook, Instagram, Mail } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
@@ -73,6 +73,34 @@ export function Contact() {
           >
             <Mail size={16} aria-hidden="true" />
             Email the studio
+          </Button>
+        </Reveal>
+
+        <Reveal className="contact__actions contact__follow" delay={230}>
+          <span className="contact__follow-label">Follow</span>
+          <Button
+            as="a"
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            size="md"
+            aria-label="Follow Kenvas Kreatives on Instagram (opens in a new tab)"
+          >
+            <Instagram size={16} aria-hidden="true" />
+            Instagram
+          </Button>
+          <Button
+            as="a"
+            href={site.threads}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            size="md"
+            aria-label="Follow Kenvas Kreatives on Threads (opens in a new tab)"
+          >
+            <AtSign size={16} aria-hidden="true" />
+            Threads
           </Button>
         </Reveal>
 

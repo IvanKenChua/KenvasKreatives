@@ -8,13 +8,8 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("kk-theme");
-          var theme =
-            saved === "dark" || saved === "light"
-              ? saved
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var saved = localStorage.getItem("kk-theme-v2");
+          var theme = saved === "dark" ? "dark" : "light";
           document.documentElement.dataset.theme = theme;
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) {

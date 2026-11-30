@@ -1698,6 +1698,19 @@
   background: color-mix(in srgb, #0f1e1c 10%, transparent);
 }
 
+.contact__follow {
+  align-items: center;
+  margin-top: 1.15rem;
+}
+
+.contact__follow-label {
+  color: color-mix(in srgb, var(--color-ink) 62%, transparent);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 .contact__details {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Facebook, Mail, Menu, X } from "lucide-react";
+import { ArrowUpRight, AtSign, Facebook, Instagram, Mail, Menu, X } from "lucide-react";
 import { Button } from "@/components/Button";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
@@ -15,6 +15,7 @@ export function Navbar() {
   const toggleRef = useRef(null);
   const menuRef = useRef(null);
   const firstLinkRef = useRef(null);
+  const isFirstThemeRun = useRef(true);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 24);
@@ -26,10 +27,14 @@ export function Navbar() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
-    try {
-      window.localStorage.setItem("kk-theme", theme);
-    } catch {
-      // Storage can be unavailable in private browsing; the theme still applies.
+    if (isFirstThemeRun.current) {
+      isFirstThemeRun.current = false;
+    } else {
+      try {
+        window.localStorage.setItem("kk-theme-v2", theme);
+      } catch {
+        // Storage can be unavailable in private browsing; the theme still applies.
+      }
     }
 
     const themeColor = document.querySelector('meta[name="theme-color"]');
@@ -253,6 +258,24 @@ export function Navbar() {
                 >
                   <Facebook size={15} aria-hidden="true" />
                   Facebook
+                </a>
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-ink"
+                >
+                  <Instagram size={15} aria-hidden="true" />
+                  Instagram
+                </a>
+                <a
+                  href={site.threads}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-ink"
+                >
+                  <AtSign size={15} aria-hidden="true" />
+                  Threads
                 </a>
               </div>
               <p className="mt-6 font-serif text-xl italic text-muted">

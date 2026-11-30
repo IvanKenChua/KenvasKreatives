@@ -68,6 +68,26 @@ export function Footer() {
                 </li>
                 <li>
                   <a
+                    href={site.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Instagram
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={site.threads}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Threads
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={site.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
