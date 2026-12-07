@@ -2175,6 +2175,123 @@
 }
 
 /* ---------------------------------------------------------------
+   FAQs
+--------------------------------------------------------------- */
+.faq {
+  border-top: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
+}
+
+.faq__head {
+  margin-bottom: 2.75rem;
+}
+
+.faq .work__title {
+  max-width: 13ch;
+}
+
+.faq__item {
+  border-top: 1px solid var(--color-line);
+}
+
+.faq__item:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.faq__question {
+  margin: 0;
+}
+
+.faq__trigger {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 2.2rem minmax(0, 1fr) 2.4rem;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.4rem 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  text-align: left;
+}
+
+.faq__num {
+  color: var(--color-teal-dark);
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.faq__label {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  transition: color 0.25s ease;
+}
+
+.faq__plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  justify-self: end;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-ink);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.faq__trigger:hover .faq__label {
+  color: var(--color-teal-dark);
+}
+
+.faq__trigger:hover .faq__plus {
+  border-color: var(--color-teal-dark);
+  background: var(--color-teal);
+  color: #1b1c1b;
+}
+
+.faq__item[data-open="true"] .faq__label {
+  color: var(--color-teal-dark);
+}
+
+.faq__item[data-open="true"] .faq__plus {
+  transform: rotate(45deg);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq__item[data-open="true"] .faq__panel {
+  grid-template-rows: 1fr;
+}
+
+.faq__panel-inner {
+  overflow: hidden;
+}
+
+.faq__answer {
+  max-width: 48rem;
+  padding: 0 0 1.6rem 3.05rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+/* ---------------------------------------------------------------
    Footer
 ---------------------------------------------------------------- */
 .site-footer {
