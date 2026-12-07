@@ -9,8 +9,8 @@ export const site = {
 };
 
 export const navLinks = [
-  { id: "services", label: "Services" },
-  { id: "work", label: "Work" },
-  { id: "process", label: "Process" },
-  { id: "about", label: "About" },
+  { to: "/", label: "Home" },
+  { to: "/about", label: "About" },
+  { to: "/work", label: "Work" },
+  { to: "/start-project", label: "Start a Project" },
 ];

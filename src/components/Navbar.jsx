@@ -1,14 +1,24 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, AtSign, Facebook, Instagram, Mail, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  AtSign,
+  Facebook,
+  Instagram,
+  Mail,
+  Menu,
+  X,
+} from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/Button";
 import { Logo } from "@/components/Logo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { navLinks, site } from "@/data/site";
 
+const primaryLinks = navLinks.filter((link) => link.to !== "/start-project");
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === "dark" ? "dark" : "light"
   );
@@ -22,6 +32,12 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onPopState = () => setIsMenuOpen(false);
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
   useEffect(() => {
@@ -45,30 +61,6 @@ export function Navbar() {
       );
     }
   }, [theme]);
-
-  useEffect(() => {
-    if (!("IntersectionObserver" in window)) return;
-
-    const sections = navLinks
-      .map((link) => document.getElementById(link.id))
-      .filter(Boolean);
-
-    if (!sections.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) setActiveSection(visible.target.id);
-      },
-      { rootMargin: "-35% 0px -55% 0px", threshold: [0, 0.2, 0.5] }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -143,38 +135,32 @@ export function Navbar() {
         }`}
       >
         <div className="container-kk site-header__inner">
-          <a
-            href="#top"
-            aria-label="Kenvas Kreatives — back to top"
-            onClick={closeMenu}
-          >
+          <Link to="/" aria-label="Kenvas Kreatives — home" onClick={closeMenu}>
             <Logo />
-          </a>
+          </Link>
 
-          <nav
-            className="hidden items-center gap-6 lg:flex"
-            aria-label="Primary navigation"
-          >
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                className="nav-link"
-                aria-current={
-                  activeSection === link.id ? "true" : undefined
-                }
-              >
-                <span className="nav-link__dot" aria-hidden="true" />
-                {link.label}
-              </a>
-            ))}
-          </nav>
+          <div className="hidden items-center gap-5 lg:flex">
+            <nav
+              className="flex items-center gap-6"
+              aria-label="Primary navigation"
+            >
+              {primaryLinks.map((link) => (
+                <NavLink
+                  key={link.to}
+                  to={link.to}
+                  end={link.to === "/"}
+                  className="nav-link"
+                >
+                  <span className="nav-link__dot" aria-hidden="true" />
+                  {link.label}
+                </NavLink>
+              ))}
+            </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
-            <a href="#contact" className="btn btn--green btn--sm">
-              Start a project
+            <Button as={Link} to="/start-project" variant="green" size="sm">
+              Start a Project
               <ArrowUpRight size={14} aria-hidden="true" />
-            </a>
+            </Button>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
 
@@ -210,11 +196,12 @@ export function Navbar() {
         >
           <div className="container-kk flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
             <nav aria-label="Mobile navigation">
-              {navLinks.map((link, index) => (
-                <a
-                  key={link.id}
+              {primaryLinks.map((link, index) => (
+                <NavLink
+                  key={link.to}
                   ref={index === 0 ? firstLinkRef : undefined}
-                  href={`#${link.id}`}
+                  to={link.to}
+                  end={link.to === "/"}
                   className="mobile-menu__link"
                   onClick={closeMenu}
                 >
@@ -222,20 +209,20 @@ export function Navbar() {
                     0{index + 1}
                   </span>
                   {link.label}
-                </a>
+                </NavLink>
               ))}
             </nav>
 
             <div className="mt-7">
               <Button
-                as="a"
-                href="#contact"
+                as={Link}
+                to="/start-project"
                 variant="green"
                 size="lg"
                 className="w-full"
                 onClick={closeMenu}
               >
-                Start a project
+                Start a Project
                 <ArrowUpRight size={17} aria-hidden="true" />
               </Button>
             </div>

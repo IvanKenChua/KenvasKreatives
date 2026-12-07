@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/Logo";
 import { navLinks, site } from "@/data/site";
 
@@ -18,9 +19,9 @@ export function Footer() {
       <div className="container-kk">
         <div className="site-footer__top">
           <div>
-            <a href="#top" aria-label="Kenvas Kreatives — back to top">
+            <Link to="/" aria-label="Kenvas Kreatives — home">
               <Logo />
-            </a>
+            </Link>
             <p className="site-footer__tagline">
               Every idea deserves a canvas.
             </p>
@@ -36,13 +37,10 @@ export function Footer() {
               <h2 className="site-footer__heading">Explore</h2>
               <ul className="site-footer__links">
                 {navLinks.map((link) => (
-                  <li key={link.id}>
-                    <a href={`#${link.id}`}>{link.label}</a>
+                  <li key={link.to}>
+                    <Link to={link.to}>{link.label}</Link>
                   </li>
                 ))}
-                <li>
-                  <a href="#contact">Contact</a>
-                </li>
               </ul>
             </div>
 
@@ -51,7 +49,7 @@ export function Footer() {
               <ul className="site-footer__links">
                 {serviceLinks.map((service) => (
                   <li key={service}>
-                    <a href="#services">{service}</a>
+                    <Link to="/#services">{service}</Link>
                   </li>
                 ))}
               </ul>
@@ -112,9 +110,7 @@ export function Footer() {
         </div>
 
         <div className="site-footer__bottom">
-          <p>
-            © {year} Kenvas Kreatives. All rights reserved.
-          </p>
+          <p>© {year} Kenvas Kreatives. All rights reserved.</p>
           <p>
             Designed &amp; built by{" "}
             <a href={site.portfolio} target="_blank" rel="noopener noreferrer">
@@ -122,14 +118,14 @@ export function Footer() {
             </a>
             .
           </p>
-          <a
-            href="#top"
-            className="inline-flex items-center gap-1.5"
-            aria-label="Back to top"
+          <button
+            type="button"
+            className="site-footer__top-btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             Back to top
             <ArrowUp size={13} aria-hidden="true" />
-          </a>
+          </button>
         </div>
       </div>
     </footer>

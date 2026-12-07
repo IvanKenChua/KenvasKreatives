@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Reveal } from "@/components/Reveal";
 
 const steps = [
@@ -27,7 +28,7 @@ const steps = [
 export function Process() {
   return (
     <section
-      id="process"
+      id="how-it-works"
       className="section-pad texture-paper"
       aria-labelledby="process-title"
     >
@@ -68,10 +69,10 @@ export function Process() {
             making, and I will tell you how I can help — clearly, and without
             the design jargon.
           </p>
-          <a href="#contact" className="link-arrow">
+          <Link to="/start-project" className="link-arrow">
             Start the conversation
             <ArrowUpRight size={14} aria-hidden="true" />
-          </a>
+          </Link>
         </Reveal>
       </div>
     </section>

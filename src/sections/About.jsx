@@ -1,4 +1,5 @@
 ﻿import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
@@ -85,7 +86,7 @@ export function About() {
             </Reveal>
 
             <Reveal className="about__actions" delay={290}>
-              <Button as="a" href="#contact" variant="green">
+              <Button as={Link} to="/start-project" variant="green">
                 Work with me
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Button>

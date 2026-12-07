@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/Button";
 
 const disciplines = ["Branding", "Social", "Print", "Merchandise"];
@@ -48,11 +49,11 @@ export function Hero() {
             </p>
 
             <div className="hero__actions hero-anim hero-anim--4">
-              <Button as="a" href="#contact" variant="green" size="lg">
-                Start a project
-                <ArrowUpRight size={17} aria-hidden="true" />
+              <Button as={Link} to="/about" variant="green" size="lg">
+                Get to know the studio
+                <ArrowRight size={17} aria-hidden="true" />
               </Button>
-              <Button as="a" href="#work" variant="outline" size="lg">
+              <Button as={Link} to="/work" variant="outline" size="lg">
                 See the work
               </Button>
             </div>
