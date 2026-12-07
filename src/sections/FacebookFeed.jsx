@@ -219,18 +219,16 @@ export function FacebookFeed() {
             </Reveal>
           </div>
 
-          <Reveal delay={140}>
-            <div className="fb-feed__aside">
-              <p className="work__lede">
-                A closer look at what we&apos;ve been creating, sharing, and
-                working on lately.
-              </p>
+          <Reveal className="fb-feed__aside" delay={140}>
+            <p className="work__lede">
+              A closer look at what we&apos;ve been creating, sharing, and
+              working on lately.
+            </p>
 
-              <span className="fb-feed__social">
-                <Facebook size={13} aria-hidden="true" />
-                Facebook
-              </span>
-            </div>
+            <span className="fb-feed__social">
+              <Facebook size={13} aria-hidden="true" />
+              Facebook
+            </span>
           </Reveal>
         </div>
 

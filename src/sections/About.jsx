@@ -1,5 +1,4 @@
 ﻿import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
 import { site } from "@/data/site";
@@ -8,7 +7,7 @@ const tools = [
   "Adobe Photoshop",
   "Adobe Illustrator",
   "Adobe InDesign",
-  "Figma",
+  "CapCut",
   "Canva",
   "PowerPoint",
 ];
@@ -60,10 +59,12 @@ export function About() {
 
             <Reveal delay={140}>
               <p className="about__copy">
-                I am a creative designer based in the Philippines, working
-                across brand identity, editorial design, social media, and
-                print. Kenvas Kreatives is where that work comes together for
-                clients — with the same care I would give my own ideas.
+                I am a{" "}
+                <strong className="text-teal-dark">creative designer</strong>{" "}
+                based in the Philippines, working across brand identity,
+                editorial design, social media, and print. Kenvas Kreatives is
+                where that work comes together for clients — with the same care
+                I would give my own ideas.
               </p>
             </Reveal>
 
@@ -86,19 +87,16 @@ export function About() {
             </Reveal>
 
             <Reveal className="about__actions" delay={290}>
-              <Button as={Link} to="/start-project" variant="green">
-                Work with me
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Button>
-              <a
+              <Button
+                as="a"
                 href={site.portfolio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-arrow"
+                variant="green"
               >
-                Full design portfolio
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
+                Personal Portfolio
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </Button>
             </Reveal>
           </div>
         </div>

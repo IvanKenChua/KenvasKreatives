@@ -34,9 +34,14 @@
   --kk-teal-dark: #1f6d75;
   --kk-blue: #1d5bff;
 
+  /* Shared horizontal layout system. */
+  --container-max: 80rem;
+  --container-gutter: clamp(1.25rem, 4.5vw, 2.5rem);
+
   /* Shared vertical rhythm under the fixed header. */
   --header-height: 5.4rem;
-  --page-top-gap: clamp(3.5rem, 7vw, 6rem);
+  --header-height-scrolled: 4.6rem;
+  --page-top-gap: clamp(3rem, 6vw, 5rem);
   --page-top-offset: calc(var(--header-height) + var(--page-top-gap));
   --intro-title-gap: 1.2rem;
   --intro-lede-gap: 1.4rem;
@@ -93,7 +98,7 @@
   }
 
   section[id] {
-    scroll-margin-top: 4.6rem;
+    scroll-margin-top: var(--header-height-scrolled);
   }
 
   ::selection {
@@ -111,9 +116,9 @@
 @layer components {
   .container-kk {
     width: 100%;
-    max-width: 80rem;
+    max-width: var(--container-max);
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4.5vw, 2.5rem);
+    padding-inline: var(--container-gutter);
   }
 
   .section-pad {
@@ -382,7 +387,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  height: 5.4rem;
+  height: var(--header-height);
   border-bottom: 1px solid transparent;
   transition:
     height 0.35s ease,
@@ -393,7 +398,7 @@
 
 .site-header.is-scrolled,
 .site-header.is-menu-open {
-  height: 4.6rem;
+  height: var(--header-height-scrolled);
   border-color: color-mix(in srgb, var(--color-line) 80%, transparent);
   background: color-mix(in srgb, var(--color-paper) 88%, transparent);
   backdrop-filter: blur(16px);
@@ -1134,10 +1139,8 @@
 ---------------------------------------------------------------- */
 .work__head {
   display: flex;
-  max-width: 66rem;
   flex-direction: column;
   gap: 1.5rem;
-  margin-inline: auto;
   margin-bottom: 3rem;
 }
 
@@ -1168,8 +1171,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
-  max-width: 66rem;
-  margin-inline: auto;
 }
 
 .work-card {
@@ -1332,8 +1333,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 66rem;
-  margin: 3rem auto 0;
+  margin: 3rem 0 0;
   border-top: 1px solid var(--color-line);
   padding-top: 1.5rem;
 }
@@ -1707,8 +1707,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
-  max-width: 66rem;
-  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
 }
 
 .project__form-card {
@@ -2600,8 +2599,6 @@
 
 .services__grid.services__grid--solo {
   grid-template-columns: minmax(0, 1fr);
-  max-width: 66rem;
-  margin-inline: auto;
 }
 
 /* ---------------------------------------------------------------
@@ -2626,11 +2623,6 @@
 
 .work__grid > * {
   min-width: 0;
-}
-
-.work-page__head {
-  max-width: 66rem;
-  margin-inline: auto;
 }
 
 .work-page__title {
@@ -2667,8 +2659,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  max-width: 66rem;
-  margin: 2.5rem auto 0;
+  margin: 2.5rem 0 0;
   border-top: 1px solid var(--color-line);
   padding-top: 1.35rem;
 }
@@ -3225,6 +3216,8 @@
 
 .fb-feed__aside {
   display: flex;
+  width: min(100%, 24rem);
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.1rem;
@@ -3264,8 +3257,6 @@
 /* The shell follows the site theme. The Jotform widget's own surfaces are
    restyled to match through its Custom CSS. */
 .fb-embed {
-  max-width: 66rem;
-  margin-inline: auto;
   border: 1px solid var(--color-line);
   border-radius: 0.9rem;
   background: var(--color-card);

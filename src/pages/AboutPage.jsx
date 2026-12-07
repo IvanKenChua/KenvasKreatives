@@ -11,12 +11,12 @@ export function AboutPage() {
       <Process />
       <NextCTA
         id="about-cta-title"
-        eyebrow="Like what you see?"
-        title="Let's make"
-        accent="something together."
-        copy="Tell me what you are working on — a new brand, an event, a publication, or something that does not fit a category yet."
-        label="Start a project"
-        to="/start-project"
+        eyebrow="The next page"
+        title="Explore the"
+        accent="work."
+        copy="A closer look at recent projects — brand identities, publications, campaigns, and objects made for people, schools, events, and small businesses."
+        label="View the work"
+        to="/work"
       />
     </>
   );

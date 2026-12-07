@@ -43,11 +43,11 @@ export function Studio() {
             <Reveal delay={140}>
               <div className="studio__body">
                 <p>
-                  Kenvas Kreatives is an independent design practice built
-                  around one belief: a good idea deserves to be seen clearly. I
-                  work with people and small businesses to turn rough thoughts
-                  into identities, publications, campaigns, and objects that
-                  feel considered.
+                  <strong className="text-teal-dark">Kenvas Kreatives</strong>{" "}
+                  is an independent design practice built around one belief: a
+                  good idea deserves to be seen clearly. I work with people and
+                  small businesses to turn rough thoughts into identities,
+                  publications, campaigns, and objects that feel considered.
                 </p>
                 <p>
                   No layers of account managers, no one-size-fits-all

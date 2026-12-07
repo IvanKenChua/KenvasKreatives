@@ -24,6 +24,12 @@ export const services = [
     tags: ["Invitations", "Event branding", "Tarpaulins", "Presentations"],
   },
   {
+    title: "Digital & Presentation Design",
+    description:
+      "Clear, confident decks and on-screen pieces that carry the same care as your brand — built to present, share, and hold attention.",
+    tags: ["Presentations", "Infographics", "Digital invitations", "Portfolio design"],
+  },
+  {
     title: "Custom Design & Merchandise",
     description:
       "Good design can be worn, carried, and kept. I adapt identities into lanyards, apparel, sublimation, and one-off custom pieces.",
